@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusMentor | Senior–Junior Connect Platform (DBMS PBL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVBAR & QUICK DEMO PERSONA SWITCHER
+       ========================================================================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          <h1>CampusMentor <span class="brand-badge">DBMS PBL</span></h1>
+        </div>
+      </a>
+
+      <!-- Quick Persona Switcher for Viva Evaluation -->
+      <div class="persona-switcher">
+        <span class="persona-label">Demo Persona:</span>
+        <button class="persona-btn active" data-persona="junior" title="2nd Year Seeker">
+          👶 Junior (Nikhil)
+        </button>
+        <button class="persona-btn" data-persona="senior" title="Final Year Placed Senior (DBMS Lead)">
+          🧑‍🎓 Senior (Aarav)
+        </button>
+        <button class="persona-btn" data-persona="senior_2" title="Final Year Senior (DSA / Normalization)">
+          👩‍🎓 Senior (Priya)
+        </button>
+        <button class="persona-btn" data-persona="admin" title="System Administrator">
+          🛡️ Admin
+        </button>
+      </div>
+
+      <!-- Current User Profile Pill -->
+      <div class="user-pill">
+        <img id="current-user-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150" class="user-avatar" alt="User Avatar">
+        <div>
+          <span id="current-user-name">Nikhil Gupta</span>
+          <small id="current-user-role" style="font-weight: 500; opacity: 0.85;">(JUNIOR)</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECONDARY TAB NAVIGATION
+       ========================================================================= -->
+  <nav class="nav-tabs">
+    <div class="tabs-container">
+      <a href="#junior" class="tab-link active" data-tab="junior-tab">
+        🎯 Junior Portal
+      </a>
+      <a href="#senior" class="tab-link" data-tab="senior-tab">
+        💼 Senior Portal
+      </a>
+      <a href="#resources" class="tab-link" data-tab="resources-tab">
+        📚 Study Resources
+      </a>
+      <a href="#roadmaps" class="tab-link" data-tab="roadmaps-tab">
+        🗺️ Roadmaps
+      </a>
+      <a href="#faculty" class="tab-link" data-tab="faculty-tab">
+        👨‍🏫 Faculty Reviews
+      </a>
+      <a href="#admin" class="tab-link" data-tab="admin-tab">
+        🛡️ Admin Dashboard
+      </a>
+      <a href="#dbms" class="tab-link" data-tab="dbms-tab">
+        ⚡ DBMS PBL Explorer <span class="tab-badge dbms-badge">Viva Suite</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       MAIN APP CONTAINER
+       ========================================================================= -->
+  <main class="app-container">
+
+    <!-- -----------------------------------------------------------------------
+         TAB 1: JUNIOR PORTAL
+         ----------------------------------------------------------------------- -->
+    <section id="junior-tab" class="tab-content active">
+      <div class="page-header">
+        <div class="page-title">
+          <h2>Junior Mentorship Portal</h2>
+          <p>Post questions, get matched with ranked seniors, and rate your mentorship sessions.</p>
+        </div>
+        <button id="btn-new-request" class="btn btn-primary">
+          + Ask For Help / Create Request
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div style="grid-column: span 2;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">My Active Academic Requests</h3>
+          <div id="junior-requests-list">
+            <!-- Populated dynamically by junior.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         TAB 2: SENIOR PORTAL
+         ----------------------------------------------------------------------- -->
+    <section id="senior-tab" class="tab-content">
+      <div class="page-header">
+        <div class="page-title">
+          <h2>Senior Mentor Workspace</h2>
+          <p>Review incoming mentorship requests, schedule 1-on-1 sessions, and manage your subject proficiencies.</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-toggle-availability" class="btn btn-secondary">
+            🔄 Toggle Availability
+          </button>
+        </div>
+      </div>
+
+      <!-- Senior Stats Metrics -->
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+        <div class="card metric-card">
+          <div class="metric-icon" style="background: var(--warning-light); color: var(--warning);">⏳</div>
+          <div>
+            <div id="stat-senior-pending" class="metric-value">0</div>
+            <div class="metric-label">Pending Requests</div>
+          </div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon" style="background: var(--primary-light); color: var(--primary);">🤝</div>
+          <div>
+            <div id="stat-senior-active" class="metric-value">0</div>
+            <div class="metric-label">Active Engagements</div>
+          </div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon" style="background: var(--success-light); color: var(--success);">✓</div>
+          <div>
+            <div id="stat-senior-completed" class="metric-value">0</div>
+            <div class="metric-label">Sessions Completed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Pending & Active Connections -->
+        <div>
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">Incoming Mentorship Connections</h3>
+          <div id="senior-connections-list">
+            <!-- Populated dynamically by senior.js -->
+          </div>
+        </div>
+
+        <!-- Expertise & Feedback Sidebar -->
+        <div>
+          <!-- Add Subject Expertise Card -->
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">My Subject Expertise (M:N Table)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+              Tagged subjects and topics directly fuel the DBMS matching algorithm.
+            </p>
+            <div id="senior-expertise-tags" style="margin-bottom: 1rem;">
+              <!-- Tags rendered dynamically -->
+            </div>
+
+            <form id="form-add-expertise">
+              <div class="form-group">
+                <label>Subject</label>
+                <select id="exp-subject-select" class="form-control" required>
+                  <option value="">Loading subjects...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Specific Topic (Optional)</label>
+                <select id="exp-topic-select" class="form-control">
+                  <option value="">-- All Topics (Full Subject Expertise) --</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div class="form-group">
+                  <label>Proficiency</label>
+                  <select id="exp-proficiency" class="form-control">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Expert">Expert</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Experience (Yrs)</label>
+                  <input type="number" id="exp-years" class="form-control" value="2" min="1" max="5">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="width: 100%;">+ Add Domain Expertise</button>
+            </form>
+          </div>
+
+          <!-- Recent Reviews Card -->
+          <div class="card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">Student Feedback Reviews</h3>
+            <div id="senior-feedback-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         TAB 3: STUDY RESOURCES
+         ----------------------------------------------------------------------- -->
+    <section id="resources-tab" class="tab-content">
+      <div class="page-header">
+        <div class="page-title">
+          <h2>Academic Study Resources Repository</h2>
+          <p>Verified lecture notes, formula sheets, previous year questions (PYQs), and code repositories.</p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <select id="res-filter-subject" class="form-control" style="width: auto;">
+            <option value="">All Subjects</option>
+          </select>
+          <button class="btn btn-primary" onclick="document.getElementById('modal-upload-resource').classList.add('active')">
+            + Upload Material
+          </button>
+        </div>
+      </div>
+
+      <div id="resources-list" class="grid-3">
+        <!-- Rendered dynamically by roadmaps_resources.js -->
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         TAB 4: ROADMAPS
+         ----------------------------------------------------------------------- -->
+    <section id="roadmaps-tab" class="tab-content">
+      <div class="page-header">
+        <div class="page-title">
+          <h2>Structured Academic & Career Roadmaps</h2>
+          <p>Curated step-by-step pathways created by placed seniors to crack interviews and master engineering subjects.</p>
+        </div>
+      </div>
+
+      <div id="roadmaps-list">
+        <!-- Rendered dynamically by roadmaps_resources.js -->
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         TAB 5: FACULTY REVIEWS
+         ----------------------------------------------------------------------- -->
+    <section id="faculty-tab" class="tab-content">
+      <div class="page-header">
+        <div class="page-title">
+          <h2>Faculty Directory & Course Advice</h2>
+          <p>Honest feedback and project guidance tips on college professors from experienced seniors.</p>
+        </div>
+      </div>
+
+      <div id="faculty-list" class="grid-2">
+        <!-- Rendered dynamically by roadmaps_resources.js -->
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         TAB 6: ADMIN DASHBOARD
+         ----------------------------------------------------------------------- -->
+    <section id="admin-tab" class="tab-content">
+      <div class="page-header">
+        <div class="page-title">
+          <h2>Platform Administrator Console</h2>
+          <p>Verify senior mentor profiles, oversee user engagements, and inspect relational views.</p>
+        </div>
+      </div>
+
+      <!-- KPI Metrics Grid -->
+      <div class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="card metric-card">
+          <div class="metric-icon" style="background: var(--primary-light); color: var(--primary);">👥</div>
+          <div>
+            <div id="metric-total-users" class="metric-value">0</div>
+            <div class="metric-label">Total Users</div>
+          </div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon" style="background: var(--success-light); color: var(--success);">🧑‍🏫</div>
+          <div>
+            <div id="metric-total-seniors" class="metric-value">0</div>
+            <div class="metric-label">Registered Seniors</div>
+          </div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon" style="background: var(--secondary-light); color: var(--secondary);">🙋</div>
+          <div>
+            <div id="metric-total-juniors" class="metric-value">0</div>
+            <div class="metric-label">Junior Seekers</div>
+          </div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon" style="background: var(--warning-light); color: var(--warning);">⚡</div>
+          <div>
+            <div id="metric-resolved-sessions" class="metric-value">0</div>
+            <div class="metric-label">Completed Sessions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Senior Verification Queue -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">Senior Verification & Authorization Queue</h3>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Senior Name & Email</th>
+                <th>Branch & Semester</th>
+                <th>CGPA</th>
+                <th>Rating & Reviews</th>
+                <th>Expertise Count</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-seniors-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Database Views Inspector -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 700;">Relational Database View Inspector</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Query pre-compiled virtual tables (Views) stored in the database schema.</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <select id="admin-view-select" class="form-control" style="width: auto;">
+              <option value="vw_top_rated_seniors">vw_top_rated_seniors</option>
+              <option value="vw_active_requests_detail">vw_active_requests_detail</option>
+              <option value="vw_senior_workload_and_ratings">vw_senior_workload_and_ratings</option>
+              <option value="vw_faculty_leaderboard">vw_faculty_leaderboard</option>
+              <option value="vw_subject_resource_stats">vw_subject_resource_stats</option>
+            </select>
+            <span id="admin-view-count" class="pill-tag" style="background: #e2e8f0;">0 records</span>
+          </div>
+        </div>
+
+        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+          <table class="table">
+            <thead>
+              <tr id="admin-view-header"></tr>
+            </thead>
+            <tbody id="admin-view-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------------
+         TAB 7: DBMS PBL EXPLORER (VIVA & DEMO SUITE)
+         ----------------------------------------------------------------------- -->
+    <section id="dbms-tab" class="tab-content">
+      <div class="page-header">
+        <div class="page-title">
+          <h2>Interactive DBMS PBL Demonstration Suite</h2>
+          <p>Live SQL query console, ACID transaction testing, trigger execution proof, and index query plan inspection for university evaluation.</p>
+        </div>
+      </div>
+
+      <!-- Viva Concept Shortcuts -->
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <!-- Live SQL Console Card -->
+        <div class="card" style="grid-column: span 2;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">1. Live SQL Query Terminal</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Select any pre-built complex query below or type your own custom SQL query to run live against the database engine:
+          </p>
+
+          <!-- Quick Query Buttons -->
+          <div class="sql-quick-pills">
+            <button class="sql-pill" data-query="matching">🎯 Core Senior Matching Query</button>
+            <button class="sql-pill" data-query="window_rank">📊 Window Function: Branch Rank</button>
+            <button class="sql-pill" data-query="having_demand">📈 Aggregation + HAVING Demand</button>
+            <button class="sql-pill" data-query="correlated">🔄 Correlated Subquery (Above Avg)</button>
+            <button class="sql-pill" data-query="left_join_null">🔍 LEFT JOIN (Unmentored Requests)</button>
+            <button class="sql-pill" data-query="exists_query">⭐ Subquery with EXISTS</button>
+            <button class="sql-pill" data-query="case_pivot">📊 CASE Pivot: Senior Availability</button>
+          </div>
+
+          <textarea id="sql-editor" class="sql-editor" rows="6">SELECT 
+    s.student_id,
+    u.name AS senior_name,
+    s.branch,
+    s.semester,
+    s.cgpa,
+    s.avg_rating,
+    se.proficiency_level,
+    (
+        (CASE WHEN se.topic_id = 2 THEN 5.0 ELSE 0.0 END) +
+        (CASE WHEN se.subject_id = 1 THEN 3.0 ELSE 0.0 END) +
+        (s.avg_rating * 2.0) +
+        (CASE WHEN s.is_available = 1 THEN 2.0 ELSE 0.0 END) +
+        (s.cgpa / 5.0)
+    ) AS calculated_match_score
+FROM students s
+INNER JOIN users u ON s.user_id = u.user_id
+INNER JOIN senior_expertise se ON s.student_id = se.senior_id
+WHERE se.subject_id = 1 
+  AND (se.topic_id = 2 OR se.topic_id IS NULL)
+  AND s.is_verified = 1
+ORDER BY calculated_match_score DESC, s.avg_rating DESC;</textarea>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; gap: 8px;">
+              <button id="btn-run-query" class="btn btn-primary">
+                ▶ Execute SQL Query
+              </button>
+              <button id="btn-explain-plan" class="btn btn-secondary">
+                🔍 EXPLAIN Query Plan (Index vs Scan)
+              </button>
+            </div>
+            <span id="query-execution-timing" style="font-size: 0.8rem; color: var(--text-muted);">
+              Ready to execute
+            </span>
+          </div>
+
+          <!-- Query Result Table -->
+          <div class="table-responsive" style="margin-top: 1rem; max-height: 340px; overflow-y: auto;">
+            <table class="table">
+              <thead>
+                <tr id="query-result-header">
+                  <th>Result Table</th>
+                </tr>
+              </thead>
+              <tbody id="query-result-body">
+                <tr><td style="color: var(--text-muted); text-align: center; padding: 1.5rem;">Click "Execute SQL Query" to view live dataset.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Live Trigger Demo Card -->
+        <div class="card">
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">2. Live DBMS Trigger Demonstration</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            <strong>Trigger:</strong> <code>trg_after_feedback_insert</code><br>
+            Whenever a junior submits a rating, this event trigger instantly recalculates the senior's <code>avg_rating</code> and <code>total_reviews</code> in the <code>students</code> table.
+          </p>
+          <button id="btn-test-trigger" class="btn btn-success" style="width: 100%;">
+            ⚡ Fire Trigger Live (Inject 5-Star Rating)
+          </button>
+          <div id="trigger-demo-result"></div>
+        </div>
+
+        <!-- Live ACID Transaction Demo Card -->
+        <div class="card">
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">3. ACID Transaction Verification</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            <strong>Procedure:</strong> <code>sp_accept_connection_transaction</code><br>
+            Atomically changes connection status to ACCEPTED and request to IN_PROGRESS. Demonstrates automatic ROLLBACK on error vs COMMIT on success.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <button id="btn-test-acid-commit" class="btn btn-primary btn-sm">
+              ✓ Test COMMIT
+            </button>
+            <button id="btn-test-acid-rollback" class="btn btn-danger btn-sm">
+              ✕ Test ROLLBACK
+            </button>
+          </div>
+          <div id="acid-demo-result"></div>
+        </div>
+
+        <!-- Database Tables & Schema Inspector -->
+        <div class="card" style="grid-column: span 2;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">4. Schema Architecture (All 12 Tables)</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Click on any table to view column datatypes, primary keys, and query rows:
+          </p>
+          <div id="dbms-tables-accordion">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODALS
+       ========================================================================= -->
+
+  <!-- Modal 1: Post New Request -->
+  <div id="modal-new-request" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-weight: 700;">Ask for Academic Mentorship</h3>
+        <button class="close-modal" onclick="JuniorController.closeModal('modal-new-request')">&times;</button>
+      </div>
+      <form id="form-new-request">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="req-category" class="form-control" required>
+            <option value="Academic Help">Academic Help</option>
+            <option value="Exam Strategy">Exam Strategy</option>
+            <option value="Notes/Resources">Notes/Resources</option>
+            <option value="Faculty Guidance">Faculty Guidance</option>
+            <option value="Placement/Career">Placement/Career</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select id="req-subject-select" class="form-control" required>
+            <option value="">Loading subjects...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Specific Topic (Optional)</label>
+          <select id="req-topic-select" class="form-control">
+            <option value="">-- Entire Subject --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Request Title</label>
+          <input type="text" id="req-title" class="form-control" placeholder="e.g. Need help understanding 3NF to BCNF decomposition" required>
+        </div>
+        <div class="form-group">
+          <label>Problem Description</label>
+          <textarea id="req-description" class="form-control" rows="3" placeholder="Explain what concepts you are struggling with..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Preferred Meeting Time</label>
+          <input type="text" id="req-preferred-time" class="form-control" placeholder="e.g. Weekdays after 5 PM, or Sunday afternoon">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem;">
+          <button type="button" class="btn btn-secondary" onclick="JuniorController.closeModal('modal-new-request')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit & Find Matches</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Matched Seniors Drawer -->
+  <div id="modal-matched-seniors" class="modal-overlay">
+    <div class="modal-content" style="max-width: 720px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-weight: 700;">🎯 Matched & Ranked Seniors</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Seniors ranked dynamically using DBMS weighted scoring</p>
+        </div>
+        <button class="close-modal" onclick="JuniorController.closeModal('modal-matched-seniors')">&times;</button>
+      </div>
+      <div id="matched-seniors-container">
+        <!-- Rendered dynamically by junior.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Feedback Modal -->
+  <div id="modal-feedback" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-weight: 700;">Rate Mentorship Session</h3>
+        <button class="close-modal" onclick="JuniorController.closeModal('modal-feedback')">&times;</button>
+      </div>
+      <form id="form-feedback">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Your review will trigger an automatic database trigger updating the senior's platform rating!
+        </p>
+        <div class="form-group">
+          <label>Overall Rating (1 to 5 Stars)</label>
+          <select id="fb-rating" class="form-control" required>
+            <option value="5">★★★★★ (5 Stars - Outstanding guidance)</option>
+            <option value="4">★★★★☆ (4 Stars - Very helpful)</option>
+            <option value="3">★★★☆☆ (3 Stars - Decent)</option>
+            <option value="2">★★☆☆☆ (2 Stars - Needs improvement)</option>
+            <option value="1">★☆☆☆☆ (1 Star - Poor)</option>
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label>Concept Clarity (1-5)</label>
+            <input type="number" id="fb-clarity" class="form-control" min="1" max="5" value="5" required>
+          </div>
+          <div class="form-group">
+            <label>Mentor Behavior (1-5)</label>
+            <input type="number" id="fb-behavior" class="form-control" min="1" max="5" value="5" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Written Review / Comments</label>
+          <textarea id="fb-comment" class="form-control" rows="3" placeholder="How did the senior help resolve your query?" required></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem;">
+          <button type="button" class="btn btn-secondary" onclick="JuniorController.closeModal('modal-feedback')">Cancel</button>
+          <button type="submit" class="btn btn-success">Submit Feedback (Fire Trigger)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Upload Resource -->
+  <div id="modal-upload-resource" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-weight: 700;">Share Academic Resource</h3>
+        <button class="close-modal" onclick="document.getElementById('modal-upload-resource').classList.remove('active')">&times;</button>
+      </div>
+      <form id="form-upload-resource">
+        <div class="form-group">
+          <label>Subject</label>
+          <select id="upload-res-subject" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>Resource Title</label>
+          <input type="text" id="upload-res-title" class="form-control" placeholder="e.g. DBMS Normalization 15 Solved Problems" required>
+        </div>
+        <div class="form-group">
+          <label>Resource Type</label>
+          <select id="upload-res-type" class="form-control">
+            <option value="Notes PDF">Notes PDF</option>
+            <option value="Handwritten Notes">Handwritten Notes</option>
+            <option value="Formula Sheet">Formula Sheet</option>
+            <option value="Cheat Sheet">Cheat Sheet</option>
+            <option value="Question Bank">Question Bank</option>
+            <option value="Code Repository">Code Repository</option>
+            <option value="Video Lecture">Video Lecture</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Resource URL / Drive Link</label>
+          <input type="url" id="upload-res-link" class="form-control" placeholder="https://drive.google.com/..." required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem;">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-upload-resource').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Resource</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Faculty Review -->
+  <div id="modal-faculty-review" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="fac-review-modal-title" style="font-weight: 700;">Submit Faculty Review</h3>
+        <button class="close-modal" onclick="document.getElementById('modal-faculty-review').classList.remove('active')">&times;</button>
+      </div>
+      <form id="form-faculty-review">
+        <input type="hidden" id="fac-review-faculty-id">
+        <div class="form-group">
+          <label>Subject Taught</label>
+          <select id="fac-review-subject" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>Rating (1 to 5 Stars)</label>
+          <select id="fac-review-rating" class="form-control">
+            <option value="5">★★★★★ (5 Stars - Exceptional Professor)</option>
+            <option value="4" selected>★★★★☆ (4 Stars - Good teaching & guidance)</option>
+            <option value="3">★★★☆☆ (3 Stars - Average)</option>
+            <option value="2">★★☆☆☆ (2 Stars - Difficult evaluation)</option>
+            <option value="1">★☆☆☆☆ (1 Star - Strict/unapproachable)</option>
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label>Teaching Style</label>
+            <input type="text" id="fac-review-style" class="form-control" placeholder="e.g. Conceptual blackboard, Practical labs" required>
+          </div>
+          <div class="form-group">
+            <label>Exam Strictness</label>
+            <select id="fac-review-strictness" class="form-control">
+              <option value="Lenient">Lenient</option>
+              <option value="Moderate" selected>Moderate</option>
+              <option value="Strict">Strict</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Advice for Juniors taking this course</label>
+          <textarea id="fac-review-comment" class="form-control" rows="3" placeholder="What does this professor focus on during vivas and midterms?" required></textarea>
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="fac-review-anon" checked>
+            Post review anonymously
+          </label>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem;">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-faculty-review').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- SCRIPTS -->
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/junior.js"></script>
+  <script src="/static/js/senior.js"></script>
+  <script src="/static/js/roadmaps_resources.js"></script>
+  <script src="/static/js/admin.js"></script>
+  <script src="/static/js/dbms_explorer.js"></script>
+</body>
+</html>
