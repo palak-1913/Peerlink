@@ -1,4 +1,4 @@
-# CampusMentor: Senior–Junior Connect & Academic Mentorship Platform
+# PeerLink: Connect & Academic Mentorship Platform
 > **DBMS PBL (Project Based Learning) Complete Submission Package**  
 > *A Production-Ready, Full-Stack Relational Database System Normalized up to BCNF with Automated Ranking, Event Triggers, ACID Transactions, and Interactive Viva Demonstration Suite.*
 
