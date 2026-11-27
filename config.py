@@ -18,3 +18,4 @@ class Config:
     
     SECRET_KEY = os.getenv('SECRET_KEY', 'campus_mentor_pbl_secret_key_2026')
     DEBUG = True
+

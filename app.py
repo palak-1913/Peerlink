@@ -964,3 +964,4 @@ if __name__ == '__main__':
     print(f" Active engine: {Config.DB_TYPE.upper()}")
     print(f"==================================================================\n")
     app.run(host='0.0.0.0', port=port, debug=True)
+

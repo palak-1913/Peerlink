@@ -231,3 +231,4 @@ CREATE INDEX idx_connections_request_senior ON connections(request_id, senior_id
 CREATE INDEX idx_resources_subject_topic ON resources(subject_id, topic_id);
 CREATE INDEX idx_faculty_reviews_faculty ON faculty_reviews(faculty_id);
 CREATE INDEX idx_feedback_connection ON feedback(connection_id);
+

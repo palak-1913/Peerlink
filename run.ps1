@@ -10,3 +10,4 @@ Write-Host "`n[2/2] Launching CampusMentor Web Application..." -ForegroundColor 
 Write-Host "Access the application at: http://127.0.0.1:5000`n" -ForegroundColor Cyan
 
 python app.py
+

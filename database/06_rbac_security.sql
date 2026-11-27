@@ -92,3 +92,4 @@ SET DEFAULT ROLE role_admin TO 'campus_admin_user'@'localhost';
 REVOKE DELETE ON requests FROM role_junior;
 
 FLUSH PRIVILEGES;
+

@@ -231,3 +231,4 @@ INSERT INTO roadmap_steps (step_id, roadmap_id, step_order, title, description, 
 (13, 3, 3, 'Trees, BST & Heaps', 'Tree traversals, lowest common ancestor, min-heap and priority queues.', '4 Weeks', 'https://visualgo.net/en/bst'),
 (14, 3, 4, 'Graphs & Shortest Path Algorithms', 'BFS/DFS traversal, Dijkstra algorithm, Bellman Ford, topological sorting.', '4 Weeks', 'https://cp-algorithms.com/graph/dijkstra.html'),
 (15, 3, 5, 'Dynamic Programming Patterns', '0/1 Knapsack, unbounded knapsack, LCS, LIS, matrix chain multiplication.', '5 Weeks', 'https://campus.edu/resources/dp_patterns_top50.pdf');
+

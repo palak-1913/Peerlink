@@ -123,3 +123,4 @@ const AdminController = {
 };
 
 window.AdminController = AdminController;
+

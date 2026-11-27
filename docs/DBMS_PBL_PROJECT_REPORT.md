@@ -242,3 +242,4 @@ The **CampusMentor** Senior–Junior Connect Platform demonstrates how a properl
 1. **AI/NLP Matching:** Incorporating vector embeddings and semantic similarity search on problem descriptions using pgvector.
 2. **Real-time WebSockets:** Live chat and messaging between matched seniors and juniors.
 3. **Mobile Application:** Developing an Android/iOS React Native client consuming the existing REST APIs.
+

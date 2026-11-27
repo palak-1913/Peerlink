@@ -242,3 +242,4 @@ def query_explain_plan(sql_query, params=()):
         "rows_returned": len(data_rows),
         "query_plan": plan_rows
     }
+

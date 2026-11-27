@@ -162,3 +162,4 @@ A relation $R$ is in **BCNF** if and only if for every non-trivial functional de
    - New faculty, subjects, or roadmaps can be inserted independently.
    - Removing a connection leaves student, subject, and request entities untouched.
    - Updates to emails or names require modifying exactly **one** tuple.
+

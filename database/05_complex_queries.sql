@@ -198,3 +198,4 @@ INNER JOIN subjects sub ON res.subject_id = sub.subject_id
 INNER JOIN users u ON res.uploaded_by = u.user_id
 ORDER BY activity_timestamp DESC
 LIMIT 10;
+

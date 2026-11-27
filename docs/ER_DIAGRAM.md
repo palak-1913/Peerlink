@@ -194,3 +194,4 @@ erDiagram
     - *Foreign Key:* `created_by` references `USERS(user_id)`
 13. **ROADMAP_STEPS** (<ins>step_id</ins>, roadmap_id*, step_order, title, description, recommended_duration, resource_link)
     - *Foreign Key:* `roadmap_id` references `ROADMAPS(roadmap_id)` ON DELETE CASCADE
+

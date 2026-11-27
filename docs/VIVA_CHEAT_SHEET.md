@@ -198,3 +198,4 @@ Sensitive columns like password hashes are hidden behind database views.
 3. Junior clicks *"Send Connection Request"*.
 4. We switch persona to Senior "Aarav Sharma". He sees the incoming connection, clicks *"Accept"*, which commits an ACID transaction.
 5. Junior submits a 5-star rating. Database trigger `trg_after_feedback_insert` fires instantly, recalculating Aarav's average rating live on screen.
+

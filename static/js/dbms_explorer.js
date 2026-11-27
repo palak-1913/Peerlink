@@ -399,3 +399,4 @@ GROUP BY branch;`
 };
 
 window.DBMSExplorerController = DBMSExplorerController;
+

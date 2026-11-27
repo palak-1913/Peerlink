@@ -130,3 +130,4 @@ SELECT
 FROM subjects s
 LEFT JOIN resources r ON s.subject_id = r.subject_id
 GROUP BY s.subject_id, s.subject_code, s.name, s.semester, s.branch;
+
