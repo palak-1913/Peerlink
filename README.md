@@ -20,27 +20,6 @@
 
 ---
 
-## 🚀 Quick Start (Run in 10 Seconds)
-
-### Step 1: Open Terminal in the project directory
-```bash
-cd "c:\Users\nikhi\Desktop\DBMS PBL"
-```
-
-### Step 2: Launch the Application
-Simply double-click `run.bat` or run:
-```bash
-python app.py
-```
-
-### Step 3: Open in your Browser
-Navigate to:
-```
-http://127.0.0.1:5000
-```
-*The database (`campus_mentor.db`) is automatically created and populated with 50+ rich campus records on initial startup!*
-
----
 
 ## 👥 Demo Personas (1-Click Switcher in Navbar)
 
