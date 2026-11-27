@@ -6,7 +6,7 @@
 
 ## 🌟 Project Overview
 
-**CampusMentor** solves the unstructured student guidance problem on college campuses. Instead of lost queries on WhatsApp or Telegram, juniors submit their academic requirements (e.g., *"DBMS 1NF to BCNF Normalization"*, *"OS CPU Scheduling"*, *"Placement Roadmap"*), and the system **algorithmically matches and ranks the top seniors** based on topic proficiencies, ratings, availability, and academic merit.
+**PeerLink** solves the unstructured student guidance problem on college campuses. Instead of lost queries on WhatsApp or Telegram, juniors submit their academic requirements (e.g., *"DBMS 1NF to BCNF Normalization"*, *"OS CPU Scheduling"*, *"Placement Roadmap"*), and the system **algorithmically matches and ranks the top seniors** based on topic proficiencies, ratings, availability, and academic merit.
 
 ### Key Highlights
 - **12 Fully Normalized Tables (BCNF):** Users, Students, Subjects, Topics, Senior_Expertise, Requests, Connections, Resources, Faculty, Faculty_Reviews, Feedback, Roadmaps, and Roadmap_Steps.
